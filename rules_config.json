@@ -1,0 +1,21 @@
+{
+  "rule_001": "SELECT customer_id, risk_score, transaction_amount FROM transactions WHERE risk_score > 80 AND transaction_date = current_date()",
+  
+  "rule_002": "SELECT account_id, fraud_indicator FROM accounts WHERE status = 'ACTIVE' AND last_activity_date >= date_sub(current_date(), 30)",
+  
+  "rule_003": "SELECT t.transaction_id, c.customer_name, t.amount FROM transactions t JOIN customers c ON t.customer_id = c.customer_id WHERE t.amount > 50000",
+  
+  "rule_004": "SELECT customer_id, COUNT(*) as transaction_count FROM transactions WHERE transaction_date >= date_sub(current_date(), 7) GROUP BY customer_id HAVING COUNT(*) > 10",
+  
+  "rule_005": "SELECT account_id, balance, last_update FROM accounts WHERE balance < 0 AND account_type = 'CHECKING'",
+  
+  "rule_006": "SELECT DISTINCT customer_id FROM transactions WHERE amount > 100000 AND transaction_type = 'WIRE_TRANSFER'",
+  
+  "rule_007": "SELECT merchant_id, SUM(amount) as daily_volume FROM transactions WHERE transaction_date = current_date() GROUP BY merchant_id",
+  
+  "rule_008": "SELECT customer_id, risk_score FROM customers WHERE risk_score IS NULL OR risk_score = 0",
+  
+  "rule_009": "SELECT t1.customer_id, t1.amount, t2.amount FROM transactions t1 JOIN transactions t2 ON t1.customer_id = t2.customer_id WHERE t1.transaction_date = t2.transaction_date AND t1.transaction_id != t2.transaction_id",
+  
+  "rule_010": "SELECT customer_id, COUNT(DISTINCT merchant_id) as unique_merchants FROM transactions WHERE transaction_date >= date_sub(current_date(), 30) GROUP BY customer_id HAVING COUNT(DISTINCT merchant_id) > 50"
+}
